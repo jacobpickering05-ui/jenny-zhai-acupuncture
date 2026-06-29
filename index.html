@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jenny Zhai Acupuncture — Licensed acupuncturist with 20+ years of experience in Moreno Valley, CA. Specializing in pain relief, fertility, moxibustion, cupping & Chinese herbal medicine. 4.9 stars, 117 reviews." />
+  <meta name="keywords" content="acupuncture Moreno Valley, Jenny Zhai acupuncture, Chinese medicine Moreno Valley, moxibustion, cupping therapy, acupuncture pain relief, fertility acupuncture, acupuncture near me" />
+  <title>Jenny Zhai Acupuncture | Moreno Valley, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0D1F1A;
+      --jade:   #2D6A4F;
+      --jade-light: #3A8464;
+      --gold:   #C9963D;
+      --gold-light: #E0B56A;
+      --cream:  #F5F0E8;
+      --cream-dark: #EDE6D8;
+      --sage:   #8DB5A0;
+      --white:  #FFFFFF;
+      --text-dark: #1A2E28;
+      --text-mid: #4A6358;
+      --text-light: #7A9E8E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(13,31,26,0.92);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--ink) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--ink) !important; }
+
+    /* hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Meridian SVG background */
+    .meridian-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    /* Animated ink wash overlay */
+    .hero-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(45,106,79,0.35) 0%, transparent 65%),
+                  radial-gradient(ellipse at 20% 80%, rgba(201,150,61,0.12) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 3rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 1rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 1rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* hero right — stats */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-stat-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 3px solid var(--gold);
+      padding: 1.5rem 1.75rem;
+      backdrop-filter: blur(4px);
+    }
+    .hero-stat-card .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .hero-stat-card .stat-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-reviews-badge {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+    .badge-text { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+    .badge-text strong { color: var(--white); }
+
+    /* ── TRUST BAR ── */
+    #trust-bar {
+      background: var(--jade);
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .trust-icon { color: var(--gold); font-size: 1rem; }
+    .trust-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.2); }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 6rem 3rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 600px;
+      font-weight: 300;
+    }
+
+    /* ── ABOUT / WHO IS JENNY ── */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--jade) 0%, var(--ink) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-image-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .placeholder-icon {
+      font-size: 5rem;
+      opacity: 0.3;
+    }
+    .placeholder-note {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--gold);
+      padding: 1.5rem 2rem;
+      width: 200px;
+    }
+    .about-accent-box .accent-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .about-accent-box .accent-label {
+      font-size: 0.75rem;
+      color: rgba(13,31,26,0.7);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    .credentials-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .credential-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+    .credential-icon {
+      color: var(--gold);
+      margin-top: 2px;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    .about-quote {
+      margin-top: 2.5rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ── CONDITIONS ── */
+    #conditions { background: var(--ink); }
+    #conditions .section-title { color: var(--white); }
+    #conditions .section-subtitle { color: rgba(255,255,255,0.55); }
+
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1px;
+      margin-top: 3.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .condition-card {
+      background: var(--ink);
+      padding: 1.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .condition-card:hover { background: rgba(45,106,79,0.2); }
+    .condition-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .condition-name {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--cream-dark); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 2.25rem;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      border-bottom-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13,31,26,0.1);
+    }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--cream); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .review-card {
+      background: var(--white);
+      padding: 2rem;
+      border-top: 3px solid var(--gold);
+      position: relative;
+    }
+    .review-stars { color: var(--gold); font-size: 0.95rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+    .review-author {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .review-source {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 0.2rem;
+    }
+    .review-quote-mark {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.75rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--cream-dark);
+      line-height: 1;
+    }
+
+    .reviews-aggregate {
+      margin-top: 3rem;
+      padding: 2.5rem;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .agg-item { text-align: center; }
+    .agg-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .agg-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+    .agg-divider { width: 1px; height: 60px; background: rgba(255,255,255,0.1); }
+
+    /* ── HOW IT WORKS ── */
+    #how-it-works { background: var(--jade); }
+    #how-it-works .section-title { color: var(--white); }
+    #how-it-works .section-subtitle { color: rgba(255,255,255,0.65); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 3rem;
+      left: 16.66%;
+      right: 16.66%;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .step {
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 60px;
+      height: 60px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      background: var(--jade);
+      position: relative;
+      z-index: 1;
+    }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .step-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    /* ── SPECIALTIES CALLOUT ── */
+    #specialties { background: var(--cream-dark); padding: 4rem 3rem; }
+    .specialties-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .specialties-left .section-title { font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
+    .specialties-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .pill {
+      background: var(--white);
+      border: 1px solid rgba(13,31,26,0.12);
+      padding: 0.6rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      letter-spacing: 0.04em;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .pill:hover { background: var(--jade); color: var(--white); border-color: var(--jade); }
+    .pill.gold { background: rgba(201,150,61,0.1); border-color: var(--gold); color: var(--text-dark); }
+
+    /* ── CTA / CONTACT ── */
+    #contact { background: var(--ink); padding: 7rem 3rem; }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    #contact .section-title { color: var(--white); }
+    #contact .section-subtitle { color: rgba(255,255,255,0.55); margin-bottom: 2.5rem; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .contact-icon-wrap {
+      width: 44px;
+      height: 44px;
+      background: rgba(201,150,61,0.15);
+      border: 1px solid rgba(201,150,61,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .contact-item-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .contact-item-val {
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .contact-item-val a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item-val a:hover { color: var(--gold); }
+
+    /* hours table */
+    .hours-table { width: 100%; margin-top: 0.5rem; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.88rem;
+    }
+    .hours-day { color: rgba(255,255,255,0.55); }
+    .hours-time { color: rgba(255,255,255,0.85); }
+    .hours-closed { color: rgba(255,255,255,0.3); }
+
+    /* map */
+    .map-wrap {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(0.3) invert(0.9) hue-rotate(180deg);
+      opacity: 0.85;
+    }
+
+    .cta-phone {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding: 1.5rem 2rem;
+      background: rgba(201,150,61,0.1);
+      border: 1px solid rgba(201,150,61,0.3);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .cta-phone:hover { background: rgba(201,150,61,0.2); }
+    .cta-phone-icon { font-size: 1.5rem; }
+    .cta-phone-label { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
+    .cta-phone-num { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070F0C;
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── FADE IN ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: rgba(13,31,26,0.97);
+        padding: 1.5rem;
+        gap: 1.25rem;
+      }
+
+      section { padding: 4rem 1.5rem; }
+      .hero-content { grid-template-columns: 1fr; padding: 7rem 1.5rem 3.5rem; gap: 2.5rem; }
+      .hero-right { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+      .hero-stat-card, .hero-reviews-badge { flex: 1; min-width: 140px; }
+      .hero-stat-card .stat-num { font-size: 1.8rem; }
+
+      #trust-bar { padding: 1rem 1.5rem; gap: 1rem; }
+      .trust-divider { display: none; }
+
+      .about-grid, .contact-inner, .specialties-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-accent-box { right: 0; bottom: -1rem; }
+      .steps-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .steps-grid::before { display: none; }
+
+      .reviews-aggregate { gap: 2rem; padding: 2rem 1.5rem; }
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-h1 { font-size: 2.2rem; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+      .conditions-grid { grid-template-columns: 1fr 1fr; }
+      .agg-divider { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo">Jenny Zhai <span>Acupuncture</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#conditions">Conditions</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <!-- Meridian lines SVG -->
+    <svg class="meridian-bg" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#C9963D" stroke-width="1" fill="none" stroke-dasharray="4 8">
+        <path d="M200,0 C200,150 220,200 180,350 C140,500 160,600 200,900"/>
+        <path d="M400,0 C380,200 420,300 380,500 C340,700 380,800 360,900"/>
+        <path d="M720,0 C700,100 740,250 720,400 C700,550 730,700 700,900"/>
+        <path d="M1000,0 C1020,150 980,300 1010,480 C1040,660 1000,780 1020,900"/>
+        <path d="M1260,0 C1240,200 1280,350 1240,550 C1200,750 1240,840 1220,900"/>
+        <circle cx="200" cy="350" r="4" fill="#C9963D" stroke="none"/>
+        <circle cx="720" cy="400" r="4" fill="#C9963D" stroke="none"/>
+        <circle cx="1010" cy="480" r="4" fill="#C9963D" stroke="none"/>
+        <circle cx="380" cy="500" r="4" fill="#C9963D" stroke="none"/>
+        <circle cx="1240" cy="550" r="4" fill="#C9963D" stroke="none"/>
+        <line x1="180" y1="350" x2="380" y2="500" stroke-dasharray="3 10" stroke-opacity="0.4"/>
+        <line x1="380" y1="500" x2="720" y2="400" stroke-dasharray="3 10" stroke-opacity="0.4"/>
+        <line x1="720" y1="400" x2="1010" y2="480" stroke-dasharray="3 10" stroke-opacity="0.4"/>
+        <line x1="1010" y1="480" x2="1240" y2="550" stroke-dasharray="3 10" stroke-opacity="0.4"/>
+      </g>
+    </svg>
+    <div class="hero-wash"></div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <p class="hero-eyebrow">Moreno Valley, California</p>
+        <h1 class="hero-h1">Ancient Wisdom.<br/><em>Real Results.</em><br/>Your Healing Starts Here.</h1>
+        <p class="hero-sub">For over 20 years, Jenny Zhai has practiced Traditional Chinese Medicine — trained in China, trusted in the Inland Empire. When other treatments have failed, her patients heal.</p>
+        <div class="hero-actions">
+          <a href="tel:9512888879" class="btn-primary">Call to Book: (951) 288-8879</a>
+          <a href="#conditions" class="btn-secondary">See What We Treat</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-stat-card fade-up fade-up-delay-1">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Years of Clinical Experience</div>
+        </div>
+        <div class="hero-stat-card fade-up fade-up-delay-2">
+          <div class="stat-num">117</div>
+          <div class="stat-label">Five-Star Patient Reviews</div>
+        </div>
+        <div class="hero-reviews-badge fade-up fade-up-delay-3">
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="badge-text"><strong>4.9 / 5.0</strong> on Google</div>
+          </div>
+          <div style="width:1px;height:40px;background:rgba(255,255,255,0.1)"></div>
+          <div class="badge-text" style="font-size:0.78rem;color:rgba(255,255,255,0.45)">China-trained at<br/><strong style="color:rgba(255,255,255,0.7)">Shandong University<br/>& Nanjing University of TCM</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRUST BAR ── -->
+  <div id="trust-bar">
+    <div class="trust-item"><span class="trust-icon">✦</span> Insurance Accepted</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">✦</span> By Appointment Only</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">✦</span> Licensed Acupuncturist, CA</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">✦</span> Moreno Valley Since 2000s</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">✦</span> (951) 288-8879</div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap fade-up">
+          <div class="about-image-placeholder">
+            <div class="placeholder-icon">🪷</div>
+            <p class="placeholder-note">Replace with professional photo of Jenny Zhai</p>
+          </div>
+          <div class="about-accent-box">
+            <div class="accent-num">20+</div>
+            <div class="accent-label">Years Healing</div>
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <p class="section-eyebrow">Meet Your Practitioner</p>
+          <h2 class="section-title">Trained in China.<br/>Healing in California.</h2>
+          <p class="section-subtitle" style="margin-bottom:1.5rem;">
+            Jenny Zhai didn't learn acupuncture from a textbook in the United States. She trained at the source — Shandong University Medical School and Nanjing University of Chinese Medicine, two of China's most respected institutions. That rigor shows in every treatment.
+          </p>
+          <p class="section-subtitle">
+            She combines classical TCM methodology with personalized care that keeps patients coming back — and sending their families, friends, and colleagues. The results speak for themselves.
+          </p>
+
+          <div class="credentials-list">
+            <div class="credential-item">
+              <span class="credential-icon">◆</span>
+              Trained at Shandong University Medical School, China
+            </div>
+            <div class="credential-item">
+              <span class="credential-icon">◆</span>
+              Trained at Nanjing University of Chinese Medicine, China
+            </div>
+            <div class="credential-item">
+              <span class="credential-icon">◆</span>
+              Licensed Acupuncturist — State of California
+            </div>
+            <div class="credential-item">
+              <span class="credential-icon">◆</span>
+              Specialist in Moxibustion, Cupping & Chinese Herbal Medicine
+            </div>
+            <div class="credential-item">
+              <span class="credential-icon">◆</span>
+              Most major insurance plans accepted
+            </div>
+          </div>
+
+          <blockquote class="about-quote">
+            "I walked in skeptical. One treatment later, I was two weeks pain-free after years of suffering — three years and counting."
+            <footer style="font-family:'Inter',sans-serif;font-style:normal;font-size:0.78rem;color:var(--text-light);margin-top:0.75rem;letter-spacing:0.06em;text-transform:uppercase;">— Verified Google Review</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONDITIONS ── -->
+  <section id="conditions">
+    <div class="container">
+      <div class="fade-up">
+        <p class="section-eyebrow">What We Treat</p>
+        <h2 class="section-title" style="color:var(--white);">If You're Suffering, <em style="font-style:italic;color:var(--gold)">There Is a Path Forward.</em></h2>
+        <p class="section-subtitle">Acupuncture treats root causes — not just symptoms. Jenny has helped patients recover from conditions that Western medicine alone could not resolve.</p>
+      </div>
+
+      <div class="conditions-grid fade-up">
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Chronic Back Pain</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Neck & Shoulder Pain</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Sciatic Nerve Pain</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Migraines & Headaches</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Anxiety & Stress</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Insomnia</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Infertility Support</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Menstrual Disorders</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Bell's Palsy</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Digestive Disorders</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Fibromyalgia</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Arthritis & Joint Pain</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Depression</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Tennis Elbow / Carpal Tunnel</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Chemotherapy Support</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Hot Flashes & Menopause</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Ear & Sinus Conditions</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Immune System Support</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Nerve Disorders</div></div>
+        <div class="condition-card"><div class="condition-dot"></div><div class="condition-name">Ankylosing Spondylitis</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <div class="container">
+      <div class="fade-up">
+        <p class="section-eyebrow">Our Treatments</p>
+        <h2 class="section-title">Therapies That Go Beyond the Needle</h2>
+        <p class="section-subtitle">Jenny's practice draws from the full spectrum of Traditional Chinese Medicine — not just acupuncture. Every treatment is personalized to your condition, your body, your healing.</p>
+      </div>
+
+      <div class="services-grid fade-up">
+        <div class="service-card">
+          <div class="service-icon">🪡</div>
+          <div class="service-name">Acupuncture</div>
+          <p class="service-desc">The foundation of our practice. Thin, sterile needles placed at precise meridian points restore energy flow, reduce inflammation, and activate the body's natural healing response. Effective for pain, stress, fertility, and more.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔥</div>
+          <div class="service-name">Moxibustion</div>
+          <p class="service-desc">Ancient heat therapy using dried mugwort to warm meridian points. Jenny specializes in advanced techniques: long snake moxibustion for ankylosing spondylitis, ginger moxibustion for digestive issues, wheat grain moxibustion for immune support.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⭕</div>
+          <div class="service-name">Cupping Therapy</div>
+          <p class="service-desc">Therapeutic suction cups lift and decompress soft tissue, increasing circulation, releasing deep muscle tension, and accelerating recovery. Highly effective for back pain, respiratory conditions, and athletic recovery.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <div class="service-name">Chinese Herbal Medicine</div>
+          <p class="service-desc">Customized herbal formulas prescribed alongside treatment to extend healing between sessions. Jenny selects from a comprehensive pharmacopoeia to address your specific pattern of disharmony — not a one-size-fits-all supplement.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✋</div>
+          <div class="service-name">Warm Acupuncture</div>
+          <p class="service-desc">A powerful combination of needling with applied heat along the needle shaft, amplifying the therapeutic effect for cold-type conditions, infertility support, and deep chronic pain patterns that standard acupuncture alone may not reach.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💆</div>
+          <div class="service-name">Facial Acupuncture</div>
+          <p class="service-desc">Targeted needling protocols for Bell's palsy and facial paralysis, as well as cosmetic applications for skin rejuvenation. Jenny's success with facial paralysis cases is among the most documented outcomes in her patient reviews.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section id="reviews">
+    <div class="container">
+      <div class="fade-up">
+        <p class="section-eyebrow">Patient Voices</p>
+        <h2 class="section-title">Don't Take Our Word for It</h2>
+        <p class="section-subtitle">117 reviews. 4.9 stars. These are real patients, real conditions, real results — shared in their own words.</p>
+      </div>
+
+      <div class="reviews-grid fade-up">
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">I walked out into the parking lot thinking what a waste of time. Can I tell you I have been two weeks pain-free. That is impossible. One treatment turned everything around. Update: 3 years pain free.</p>
+          <div class="review-author">Verified Patient</div>
+          <div class="review-source">Google Review ·  ★ 5.0</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Jenny is a wonderful acupuncturist! She knows what needs to be done — fixed my wife's back in 2 sessions. She's very nice and welcoming. We will be coming back for a long time.</p>
+          <div class="review-author">Verified Patient</div>
+          <div class="review-source">Google Review · ★ 5.0</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Came to Jenny for Bell's palsy — got treatment and saw results within a couple of days. I'm so happy she was able to fix it. She's very kind and helpful. Definitely recommend her.</p>
+          <div class="review-author">Verified Patient</div>
+          <div class="review-source">Google Review · ★ 5.0</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Jenny is patient, caring, informative, knowledgeable, experienced and easy to talk to. I have been to 3 other acupuncturists in Moreno Valley — none compare. I am feeling so much better.</p>
+          <div class="review-author">Verified Patient</div>
+          <div class="review-source">Google Review · ★ 5.0</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">She really helped me with my arm and recovering right away to get back to playing baseball. Hands down the best place I have gone to and I HIGHLY recommend! Jenny is a very caring person who listens.</p>
+          <div class="review-author">Verified Patient</div>
+          <div class="review-source">Google Review · ★ 5.0</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Dr. Jenny is an absolute gem. Crazy knowledgeable with that rare combo of heart and skills — you walk in stressed and she makes you feel like family within minutes. The clinic? Straight-up zen vibes.</p>
+          <div class="review-author">Verified Patient</div>
+          <div class="review-source">Google Review · ★ 5.0</div>
+        </div>
+      </div>
+
+      <div class="reviews-aggregate fade-up">
+        <div class="agg-item">
+          <div class="agg-num">4.9</div>
+          <div class="agg-label">Average Rating</div>
+        </div>
+        <div class="agg-divider"></div>
+        <div class="agg-item">
+          <div class="agg-num">117</div>
+          <div class="agg-label">Google Reviews</div>
+        </div>
+        <div class="agg-divider"></div>
+        <div class="agg-item">
+          <div class="agg-num">20+</div>
+          <div class="agg-label">Years in Practice</div>
+        </div>
+        <div class="agg-divider"></div>
+        <div class="agg-item">
+          <div class="agg-num">#1</div>
+          <div class="agg-label">Rated in Moreno Valley</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section id="how-it-works">
+    <div class="container">
+      <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto;">
+        <p class="section-eyebrow" style="justify-content:center;">First Time? No Worries.</p>
+        <h2 class="section-title" style="color:var(--white);">Your First Visit, Step by Step</h2>
+        <p class="section-subtitle" style="margin:0 auto;">Skeptical? Good. Most of Jenny's most loyal patients walked in doubtful and walked out believers. Here's what to expect.</p>
+      </div>
+
+      <div class="steps-grid fade-up">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-title">Call to Book</div>
+          <p class="step-desc">Jenny's practice runs by appointment. Call (951) 288-8879 to schedule. No waitlist surprises — she keeps her schedule intentional and manageable so you get her full attention.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-title">Personalized Consultation</div>
+          <p class="step-desc">Your first session begins with a thorough intake. Jenny listens — really listens — to understand your health history, your symptoms, and your goals before a single needle is placed.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-title">Start Healing</div>
+          <p class="step-desc">Treatment is painless for most patients. Many fall asleep on the table. You'll leave feeling relaxed, and in many cases, relief begins the same day. Some patients need only one session.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SPECIALTIES ── -->
+  <section id="specialties">
+    <div class="specialties-inner">
+      <div class="fade-up">
+        <p class="section-eyebrow">Advanced Techniques</p>
+        <h2 class="section-title">Specialized Methods Others Don't Offer</h2>
+        <p class="section-subtitle">Jenny's China-based training gives her access to advanced moxibustion and acupuncture protocols that most U.S. practitioners have never studied.</p>
+      </div>
+      <div class="specialties-pills fade-up">
+        <span class="pill gold">Long Snake Moxibustion</span>
+        <span class="pill">Warm Acupuncture</span>
+        <span class="pill">Ginger Moxibustion</span>
+        <span class="pill gold">Wheat Grain Moxibustion</span>
+        <span class="pill">Sputum Moxibustion</span>
+        <span class="pill">Fire Cupping</span>
+        <span class="pill gold">Chinese Herbal Formulas</span>
+        <span class="pill">Facial Acupuncture</span>
+        <span class="pill">Electro-Acupuncture</span>
+        <span class="pill gold">Fertility Protocols</span>
+        <span class="pill">Ankylosing Spondylitis Treatment</span>
+        <span class="pill">Ulcerative Colitis Protocol</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT / CTA ── -->
+  <section id="contact">
+    <div class="contact-inner container">
+      <div class="fade-up">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">Ready to Start Healing?</h2>
+        <p class="section-subtitle">Most patients wish they came sooner. Take the first step — call to schedule your appointment today. Insurance accepted. Appointments available Monday through Saturday.</p>
+
+        <a href="tel:9512888879" class="cta-phone">
+          <span class="cta-phone-icon">📞</span>
+          <div>
+            <div class="cta-phone-label">Call to Book Now</div>
+            <div class="cta-phone-num">(951) 288-8879</div>
+          </div>
+        </a>
+
+        <div class="contact-details" style="margin-top:2.5rem;">
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📍</div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-val">
+                <a href="https://maps.google.com/?q=12981+Perris+Blvd+%23214+Moreno+Valley+CA+92553" target="_blank" rel="noopener">
+                  12981 Perris Blvd, Suite 214<br/>Moreno Valley, CA 92553
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-wrap">🕐</div>
+            <div>
+              <div class="contact-item-label">Hours</div>
+              <div class="contact-item-val">
+                <div class="hours-table">
+                  <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 AM – 5:30 PM</span></div>
+                  <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 11:30 AM</span></div>
+                  <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-closed">Closed</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-wrap">🛡️</div>
+            <div>
+              <div class="contact-item-label">Insurance</div>
+              <div class="contact-item-val">Most major plans accepted.<br/>Call to verify your coverage.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3308.3!2d-117.214!3d33.925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dca7b7f49ced2b%3A0xe8d13206ffabccc!2sJenny%20Zhai%20Acupuncture!5e0!3m2!1sen!2sus!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Jenny Zhai Acupuncture Location">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-logo">Jenny Zhai <span>Acupuncture</span></div>
+    <div class="footer-copy">© 2025 Jenny Zhai Acupuncture · Moreno Valley, CA · (951) 288-8879</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#conditions">Conditions</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll behavior
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Intersection observer for fade-up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Hero elements visible immediately
+    document.querySelectorAll('#hero .fade-up').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 200);
+    });
+  </script>
+</body>
+</html>
