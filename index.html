@@ -3,858 +3,1164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="NineBall Clothing — One's Perspective. One's Way of Life." />
-  <title>NineBall Clothing</title>
+  <meta name="description" content="Jenny Zhai Acupuncture — 4.9 stars, 117 reviews. Pain relief, fertility, moxibustion & more. Moreno Valley, CA. Insurance accepted." />
+  <title>Jenny Zhai Acupuncture | Moreno Valley, CA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --black:      #0A0A0A;
-      --charcoal:   #141414;
-      --grey-dark:  #1E1E1E;
-      --grey-mid:   #2E2E2E;
-      --royal:      #1A3A8F;
-      --royal-deep: #0F2260;
-      --royal-glow: #2550CC;
-      --yellow:     #FFD700;
-      --yellow-hot: #FFEC44;
-      --white:      #F5F5F5;
-      --grey-light: #4A4A4A;
-      --grey-border:#333333;
-      --white-dim:  rgba(245,245,245,0.5);
+      --navy:       #080E1E;
+      --navy-mid:   #0D1733;
+      --blue:       #1B4FD8;
+      --blue-light: #2D63F0;
+      --blue-glow:  rgba(27,79,216,0.25);
+      --red:        #C8102E;
+      --red-hover:  #E01535;
+      --white:      #FFFFFF;
+      --white-dim:  rgba(255,255,255,0.6);
+      --white-faint:rgba(255,255,255,0.08);
+      --glass:      rgba(255,255,255,0.05);
+      --glass-border:rgba(255,255,255,0.1);
+      --grey-bg:    #F4F6FB;
+      --grey-dark:  #E8ECF4;
+      --text-dark:  #0D1733;
+      --text-mid:   #4A5578;
+      --radius:     16px;
+      --radius-sm:  10px;
     }
 
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Space Grotesk', sans-serif;
-      background: var(--black);
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
       color: var(--white);
       overflow-x: hidden;
-      cursor: crosshair;
-    }
-
-    /* ── GRAIN OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-size: 200px 200px;
-    }
-
-    /* ── CUSTOM CURSOR ── */
-    .cursor {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      background: var(--yellow);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.1s ease;
-      mix-blend-mode: difference;
-    }
-    .cursor-ring {
-      position: fixed;
-      width: 32px;
-      height: 32px;
-      border: 1px solid rgba(255,215,0,0.5);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: all 0.18s ease;
     }
 
     /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 500;
+      z-index: 200;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.5rem 3rem;
-      transition: background 0.5s, backdrop-filter 0.5s;
+      padding: 1.1rem 2.5rem;
+      transition: background 0.4s, backdrop-filter 0.4s;
     }
     nav.scrolled {
-      background: rgba(10,10,10,0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,215,0,0.08);
+      background: rgba(8,14,30,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
     }
-
     .nav-logo {
-      font-family: 'UnifrakturMaguntia', cursive;
-      font-size: 1.4rem;
-      letter-spacing: 0.06em;
-      color: var(--royal-glow);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
       text-decoration: none;
-      text-shadow: 0 0 30px rgba(37,80,204,0.5);
+      letter-spacing: -0.01em;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
+    .nav-logo span { color: #60A5FA; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
     .nav-links a {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--white-dim);
       text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--yellow); }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--red) !important;
+      color: var(--white) !important;
+      padding: 0.55rem 1.25rem !important;
+      border-radius: 50px !important;
+      font-weight: 600 !important;
+      font-size: 0.82rem !important;
+      box-shadow: 0 4px 14px rgba(200,16,46,0.4) !important;
+      transition: all 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--red-hover) !important; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,16,46,0.5) !important; }
 
-    .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-    }
-    .nav-hamburger span {
-      display: block; width: 22px; height: 1px;
-      background: var(--white);
-      transition: all 0.3s;
-    }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
 
     /* ── HERO ── */
     #hero {
-      position: relative;
-      height: 100vh;
-      min-height: 600px;
-      overflow: hidden;
+      min-height: 100vh;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 7rem 2rem 5rem;
     }
 
-    .hero-img {
+    /* Orbs replaced by aurora canvas */
+
+    /* Grid pattern overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    /* Aurora canvas sits behind everything */
+    #aurora-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      filter: brightness(0.55) contrast(1.1) saturate(0.85);
+      z-index: 0;
+      pointer-events: none;
     }
 
-    /* Blue tint layer */
-    .hero-tint {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(10,18,80,0.45) 0%,
-        rgba(8,8,13,0.1) 50%,
-        rgba(8,8,13,0.0) 100%
-      );
-    }
-
-    /* Bottom fade to black */
-    .hero-fade {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 55%;
-      background: linear-gradient(to top, var(--black) 0%, transparent 100%);
-    }
-
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 2;
-      padding: 0 3rem 5rem;
-      width: 100%;
+      max-width: 760px;
     }
 
-    .hero-tag {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      margin-bottom: 1.25rem;
-      display: flex;
+    .hero-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.5rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      color: var(--white-dim);
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
     }
-    .hero-tag::before {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 1px;
-      background: var(--yellow);
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: #22C55E;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22C55E;
     }
 
-    .hero-title {
-      font-family: 'UnifrakturMaguntia', cursive;
-      font-size: clamp(4.5rem, 12vw, 11rem);
-      line-height: 0.95;
-      letter-spacing: 0.01em;
-      color: var(--royal-glow);
-      text-shadow:
-        0 0 60px rgba(37,80,204,0.25),
-        0 2px 0 rgba(0,0,0,0.8);
-      margin-bottom: 1.5rem;
+    .hero-h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+    .hero-h1 .highlight {
+      background: linear-gradient(135deg, #60A5FA, #3B82F6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .hero-sub {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--white-dim);
-      max-width: 380px;
-      line-height: 1.8;
-    }
-
-    .hero-scroll-hint {
-      position: absolute;
-      bottom: 2rem;
-      right: 3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.25);
-    }
-    .scroll-line {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(to bottom, var(--yellow), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.3; transform: scaleY(1); }
-      50% { opacity: 1; transform: scaleY(0.6); }
-    }
-
-    /* ── MARQUEE ── */
-    .marquee-wrap {
-      overflow: hidden;
-      background: var(--yellow);
-      padding: 0.85rem 0;
-      position: relative;
-      z-index: 2;
-    }
-    .marquee-track {
-      display: flex;
-      gap: 3rem;
-      white-space: nowrap;
-      animation: marquee 18s linear infinite;
-      width: max-content;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-    .marquee-item {
-      font-family: 'UnifrakturMaguntia', cursive;
       font-size: 1.1rem;
-      letter-spacing: 0.15em;
-      color: var(--black);
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-    .marquee-dot { width: 5px; height: 5px; background: var(--black); border-radius: 50%; }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* ── GALLERY ── */
-    #gallery {
-      padding: 6rem 3rem;
-      background: var(--black);
-      position: relative;
-    }
-
-    .gallery-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 5rem;
-    }
-    .gallery-eyebrow {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      margin-bottom: 0.75rem;
-    }
-    .gallery-title {
-      font-family: 'UnifrakturMaguntia', cursive;
-      font-size: clamp(2.2rem, 4.5vw, 4.5rem);
-      letter-spacing: 0.02em;
-      line-height: 1;
-      color: var(--royal-glow);
-    }
-    .gallery-count {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
       color: var(--white-dim);
-      text-transform: uppercase;
-      text-align: right;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+      line-height: 1.6;
     }
 
-    /* Masonry-style floating gallery */
-    .gallery-masonry {
-      columns: 3;
-      column-gap: 1.25rem;
-    }
-
-    .gallery-tile {
-      break-inside: avoid;
-      margin-bottom: 1.25rem;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      opacity: 0;
-      transform: translateY(40px) rotate(var(--tilt, 0deg));
-      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease;
-    }
-    .gallery-tile.visible {
-      opacity: 1;
-      transform: translateY(0) rotate(0deg);
-    }
-    .gallery-tile:hover {
-      transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 20px 60px rgba(26,58,143,0.4), 0 0 0 1px rgba(255,215,0,0.15);
-      z-index: 10;
-    }
-
-    .gallery-tile img {
-      width: 100%;
-      display: block;
-      filter: brightness(0.88) contrast(1.05) saturate(0.9);
-      transition: filter 0.4s ease;
-    }
-    .gallery-tile:hover img {
-      filter: brightness(1) contrast(1.1) saturate(1.1);
-    }
-
-    /* Tile overlay on hover */
-    .tile-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(26,58,143,0.7) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
+    .hero-actions {
       display: flex;
-      align-items: flex-end;
-      padding: 1.25rem;
-    }
-    .gallery-tile:hover .tile-overlay { opacity: 1; }
-    .tile-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--yellow);
-    }
-
-    /* Placeholder tiles */
-    .tile-placeholder {
-      background: #1E1E1E;
-      border: 1px dashed rgba(255,255,255,0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      gap: 1rem;
       justify-content: center;
-      gap: 0.75rem;
-      color: rgba(255,255,255,0.15);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .tile-placeholder-icon { font-size: 2rem; opacity: 0.2; }
-
-    /* Different aspect ratios for visual variety */
-    .tile-tall .tile-placeholder { aspect-ratio: 3/4; }
-    .tile-wide .tile-placeholder { aspect-ratio: 4/3; }
-    .tile-square .tile-placeholder { aspect-ratio: 1/1; }
-
-    /* ── BRAND STATEMENT ── */
-    #statement {
-      padding: 8rem 3rem;
-      background: #1E1E1E;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-    #statement::before {
-      content: 'NINEBALL';
-      position: absolute;
-      font-family: 'UnifrakturMaguntia', cursive;
-      font-size: clamp(8rem, 20vw, 22rem);
-      color: rgba(255,255,255,0.03);
-      letter-spacing: 0.05em;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .statement-eyebrow {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: rgba(255,215,0,0.6);
-      margin-bottom: 2rem;
-    }
-    .statement-text {
-      font-family: 'UnifrakturMaguntia', cursive;
-      font-size: clamp(2.5rem, 7vw, 7rem);
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      color: var(--royal-glow);
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 0 80px rgba(37,80,204,0.3);
-    }
-    .statement-sub {
-      margin-top: 2.5rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── DROP TEASER ── */
-    #drop {
-      padding: 6rem 3rem;
-      background: #141414;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 3rem;
       flex-wrap: wrap;
-    }
-    .drop-left {}
-    .drop-eyebrow {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      margin-bottom: 1rem;
-    }
-    .drop-title {
-      font-family: 'UnifrakturMaguntia', cursive;
-      font-size: clamp(2.5rem, 5vw, 5.5rem);
-      line-height: 1;
-      letter-spacing: 0.02em;
-      color: var(--royal-glow);
-    }
-    .drop-title span { color: var(--yellow); }
-    .drop-desc {
-      margin-top: 1.5rem;
-      font-size: 0.9rem;
-      color: var(--white-dim);
-      line-height: 1.75;
-      max-width: 420px;
-      font-weight: 300;
-    }
-    .drop-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 1.5rem;
+      margin-bottom: 3.5rem;
     }
 
-    .notify-btn {
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(200,16,46,0.45), 0 1px 0 rgba(255,255,255,0.1) inset;
+      transition: all 0.2s;
       display: inline-flex;
       align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-red:hover { background: var(--red-hover); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,16,46,0.55); }
+    .btn-red:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: var(--glass);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+    /* 3-pin stat strip */
+    .hero-stats {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
       gap: 0.75rem;
-      background: var(--yellow);
-      color: var(--black);
-      padding: 1.1rem 2.5rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
+      min-width: 160px;
+    }
+    .stat-icon { font-size: 1.4rem; }
+    .stat-num {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--white-dim);
+      margin-top: 0.15rem;
+    }
+
+    /* ── TRUST BAR ── */
+    #trust {
+      background: var(--blue);
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ── SECTIONS ── */
+    section.light { background: var(--grey-bg); color: var(--text-dark); }
+    section.dark { background: var(--navy-mid); color: var(--white); }
+    section.darker { background: var(--navy); color: var(--white); }
+
+    .section-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      text-decoration: none;
-      font-weight: 700;
-      transition: background 0.2s, transform 0.15s;
-      cursor: pointer;
-      border: none;
+      color: var(--blue-light);
+      margin-bottom: 0.75rem;
     }
-    .notify-btn:hover {
-      background: var(--yellow-hot);
-      transform: translateY(-2px);
-    }
-    .notify-btn-arrow { font-size: 1rem; }
+    section.light .section-label { color: var(--blue); }
 
-    .drop-social {
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    section.light .section-title { color: var(--text-dark); }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--white-dim);
+      max-width: 500px;
+      line-height: 1.65;
+    }
+    section.light .section-sub { color: var(--text-mid); }
+
+    /* ── ABOUT STRIP ── */
+    #about .section-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img-box {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--navy-mid) 100%);
+      border-radius: var(--radius);
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(200,16,46,0.15) 0%, transparent 60%);
+    }
+    .about-placeholder { font-size: 4rem; opacity: 0.3; position: relative; z-index: 1; }
+    .about-placeholder-text { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 0.5rem; text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+
+    .cred-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .cred-badge {
+      background: rgba(27,79,216,0.12);
+      border: 1px solid rgba(27,79,216,0.3);
+      color: #60A5FA;
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    section.light .cred-badge {
+      background: rgba(27,79,216,0.08);
+      border-color: rgba(27,79,216,0.2);
+      color: var(--blue);
+    }
+
+    /* ── CONDITIONS GRID ── */
+    #conditions .section-wrap > .header { margin-bottom: 3rem; }
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+    }
+    .condition-chip {
+      background: var(--white);
+      border: 1px solid var(--grey-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .condition-chip:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(27,79,216,0.15);
+    }
+    .chip-dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; flex-shrink: 0; }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+      transition: all 0.25s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+    .service-card:hover {
+      border-color: rgba(27,79,216,0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(27,79,216,0.2);
+    }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--white-dim);
+      line-height: 1.6;
+    }
+
+    /* ── REVIEWS CAROUSEL ── */
+    #reviews { background: var(--navy); }
+    .reviews-header { text-align: center; margin-bottom: 3rem; }
+    .reviews-header .section-sub { margin: 0 auto; }
+
+    .review-carousel {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      min-height: 200px;
+    }
+    .review-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .review-slide.active {
+      opacity: 1;
+      position: relative;
+      pointer-events: all;
+    }
+    .review-box {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+    .review-stars { color: #FBBF24; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .review-text {
+      font-size: 1rem;
+      color: var(--white);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+    .review-author { font-size: 0.8rem; color: var(--white-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .review-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .review-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .review-dot.active { background: var(--blue); width: 20px; border-radius: 3px; }
+
+    .reviews-aggregate {
       display: flex;
       gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 3rem;
     }
-    .social-link {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
+    .agg-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.25rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      min-width: 130px;
+    }
+    .agg-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .agg-label { font-size: 0.72rem; color: var(--white-dim); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── HOW IT WORKS ── */
+    #how { background: var(--grey-bg); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--grey-dark);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: all 0.25s;
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(27,79,216,0.12); border-color: rgba(27,79,216,0.3); }
+    .step-num {
+      width: 48px; height: 48px;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 auto 1.25rem;
+      box-shadow: 0 4px 14px rgba(27,79,216,0.4);
+    }
+    .step-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+    .step-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* ── SPECIALTIES PILLS ── */
+    #specialties { background: var(--navy-mid); }
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 2rem;
+    }
+    .pill {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.82rem;
       color: var(--white-dim);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-      padding-bottom: 2px;
-      transition: color 0.2s, border-color 0.2s;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+      cursor: default;
     }
-    .social-link:hover { color: var(--yellow); border-color: var(--yellow); }
+    .pill:hover { border-color: var(--blue); color: var(--white); background: rgba(27,79,216,0.15); }
+    .pill.blue { border-color: rgba(27,79,216,0.4); color: #60A5FA; background: rgba(27,79,216,0.1); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy-mid); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .phone-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-decoration: none;
+      margin-top: 2rem;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+    .phone-block:hover { border-color: rgba(200,16,46,0.4); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,16,46,0.15); }
+    .phone-icon-wrap {
+      width: 48px; height: 48px;
+      background: var(--red);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(200,16,46,0.4);
+    }
+    .phone-label { font-size: 0.72rem; color: var(--white-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+    .phone-num { font-size: 1.5rem; font-weight: 700; color: var(--white); }
+
+    .contact-details { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .contact-row {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      backdrop-filter: blur(8px);
+    }
+    .contact-row-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-row-label { font-size: 0.7rem; color: var(--white-dim); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
+    .contact-row-val { font-size: 0.9rem; color: var(--white); line-height: 1.5; }
+    .contact-row-val a { color: var(--white); text-decoration: none; }
+    .contact-row-val a:hover { color: #60A5FA; }
+
+    .hours-list { display: flex; flex-direction: column; gap: 0.3rem; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 0.85rem; gap: 1rem; }
+    .hours-day { color: var(--white-dim); }
+    .hours-time { color: var(--white); font-weight: 500; }
+    .hours-closed { color: rgba(255,255,255,0.25); }
+
+    .map-wrap {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    .contact-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--red);
+      color: var(--white);
+      padding: 1rem 2.25rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      box-shadow: 0 4px 20px rgba(200,16,46,0.4);
+      transition: all 0.2s;
+    }
+    .contact-cta-btn:hover { background: var(--red-hover); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,16,46,0.5); }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--black);
-      border-top: 1px solid rgba(255,215,0,0.08);
-      padding: 2.5rem 3rem;
+      background: #050A14;
+      border-top: 1px solid var(--glass-border);
+      padding: 2rem 2.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .footer-logo {
-      font-family: 'UnifrakturMaguntia', cursive;
-      font-size: 1.2rem;
-      letter-spacing: 0.06em;
-      color: var(--royal-glow);
-    }
-    .footer-copy {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.2);
-      text-transform: uppercase;
-    }
-    .footer-tag {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.2);
-      text-transform: uppercase;
-      font-style: italic;
-    }
+    .footer-logo { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .footer-logo span { color: #60A5FA; }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
 
-    /* ── LIGHTBOX ── */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.95);
-      z-index: 2000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 90vh;
-      object-fit: contain;
-      border: 1px solid rgba(255,215,0,0.1);
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 2rem;
-      right: 2rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      color: var(--yellow);
-      cursor: pointer;
-      text-transform: uppercase;
-      background: none;
-      border: none;
-    }
+    /* ── FADE UP ── */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 1.25rem 1.5rem; }
+      nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
       .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        background: rgba(10,10,10,0.97);
-        padding: 1.5rem;
-        gap: 1.25rem;
-        border-bottom: 1px solid rgba(255,215,0,0.1);
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(8,14,30,0.97);
+        padding: 1.5rem; gap: 1.25rem;
+        border-bottom: 1px solid var(--glass-border);
       }
-      .hero-content { padding: 0 1.5rem 4rem; }
-      .hero-title { font-size: clamp(4rem, 18vw, 7rem); }
-      #gallery { padding: 4rem 1.5rem; }
-      .gallery-masonry { columns: 2; }
-      .gallery-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
-      #statement { padding: 5rem 1.5rem; }
-      #drop { padding: 4rem 1.5rem; flex-direction: column; }
-      .drop-right { align-items: flex-start; }
-      footer { padding: 2rem 1.5rem; flex-direction: column; }
+      #about .section-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .steps { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; align-items: center; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
     }
-
     @media (max-width: 500px) {
-      .gallery-masonry { columns: 1; }
-      .hero-title { font-size: clamp(3.5rem, 20vw, 5rem); }
+      .conditions-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-aggregate { flex-direction: column; align-items: center; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      .gallery-tile { opacity: 1; transform: none; transition: none; }
-      .marquee-track { animation: none; }
-      .cursor, .cursor-ring { display: none; }
+      .fade-up { opacity: 1; transform: none; transition: none; }
       * { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Custom Cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- ── NAV ── -->
+  <!-- NAV -->
   <nav id="main-nav">
-    <a href="#" class="nav-logo">NineBall</a>
+    <a href="#" class="nav-logo">Jenny Zhai <span>Acupuncture</span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#statement">Brand</a></li>
-      <li><a href="#drop">Drop 001</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#conditions">Conditions</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="tel:9512888879" class="nav-cta">Book Now</a></li>
     </ul>
-    <div class="nav-hamburger" id="hamburger">
-      <span></span><span></span><span></span>
-    </div>
+    <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
   </nav>
 
-  <!-- ── HERO ── -->
+  <!-- HERO -->
   <section id="hero">
-    <img class="hero-img" src="images/hero.jpg" alt="NineBall Clothing — One's Perspective, One's Way of Life" />
-    <div class="hero-tint"></div>
-    <div class="hero-fade"></div>
+    <canvas id="aurora-canvas"></canvas>
 
-    <div class="hero-content">
-      <p class="hero-tag">Riverside, California</p>
-      <h1 class="hero-title">Nine<br/>Ball</h1>
-      <p class="hero-sub">One's Perspective.<br/>One's Way of Life.</p>
-    </div>
-
-    <div class="hero-scroll-hint">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Now Accepting New Patients · Insurance Accepted
+      </div>
+      <h1 class="hero-h1">Pain Relief That<br/><span class="highlight">Actually Works.</span></h1>
+      <p class="hero-sub">Acupuncture · Moreno Valley, CA<br/>China-trained. 20+ years. Results from day one.</p>
+      <div class="hero-actions">
+        <a href="tel:9512888879" class="btn-red">📞 Call Now — (951) 288-8879</a>
+        <a href="#conditions" class="btn-ghost">What We Treat</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-icon">⭐</span>
+          <div>
+            <div class="stat-num">4.9</div>
+            <div class="stat-label">117 Google Reviews</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-icon">🏥</span>
+          <div>
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-icon">🛡️</span>
+          <div>
+            <div class="stat-num">✓</div>
+            <div class="stat-label">Insurance Accepted</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ── MARQUEE ── -->
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <div class="marquee-item">NineBall Clothing <span class="marquee-dot"></span></div>
-      <div class="marquee-item">One's Perspective <span class="marquee-dot"></span></div>
-      <div class="marquee-item">One's Way of Life <span class="marquee-dot"></span></div>
-      <div class="marquee-item">Inland Empire <span class="marquee-dot"></span></div>
-      <div class="marquee-item">It's NineBall Season <span class="marquee-dot"></span></div>
-      <div class="marquee-item">NineBall Clothing <span class="marquee-dot"></span></div>
-      <div class="marquee-item">One's Perspective <span class="marquee-dot"></span></div>
-      <div class="marquee-item">One's Way of Life <span class="marquee-dot"></span></div>
-      <div class="marquee-item">Inland Empire <span class="marquee-dot"></span></div>
-      <div class="marquee-item">It's NineBall Season <span class="marquee-dot"></span></div>
-    </div>
+  <!-- TRUST BAR -->
+  <div id="trust">
+    <div class="trust-item">✦ China-Trained Practitioner</div>
+    <div class="trust-item">✦ By Appointment Only</div>
+    <div class="trust-item">✦ Licensed · State of California</div>
+    <div class="trust-item">✦ Most Insurance Accepted</div>
+    <div class="trust-item">✦ (951) 288-8879</div>
   </div>
 
-  <!-- ── GALLERY ── -->
-  <section id="gallery">
-    <div class="gallery-header">
-      <div>
-        <p class="gallery-eyebrow">The Collection</p>
-        <h2 class="gallery-title">The Gallery</h2>
-      </div>
-      <div class="gallery-count">
-        More photos<br/>dropping soon
-      </div>
-    </div>
-
-    <div class="gallery-masonry" id="gallery-masonry">
-
-      <!-- REAL PHOTO — Hero image reused as first tile -->
-      <div class="gallery-tile tile-tall visible" style="--tilt:-1deg" data-src="images/hero.jpg">
-        <img src="images/hero.jpg" alt="NineBall Clothing" loading="lazy" />
-        <div class="tile-overlay">
-          <span class="tile-label">NineBall × Season 01</span>
+  <!-- ABOUT -->
+  <section id="about" class="dark">
+    <div class="section-wrap">
+      <div class="fade-up">
+        <div class="about-img-box">
+          <div>
+            <div class="about-placeholder" style="text-align:center">🪷</div>
+            <div class="about-placeholder-text">Add photo of Jenny Zhai here</div>
+          </div>
         </div>
       </div>
-
-      <!-- PLACEHOLDER TILES — replaced as photos come in -->
-      <div class="gallery-tile tile-tall" style="--tilt:0.5deg" data-src="images/gallery-1.jpg">
-        <img src="images/gallery-1.jpg" alt="NineBall Clothing — It's NineBall Season" loading="lazy" />
-        <div class="tile-overlay"><span class="tile-label">It's NineBall Season</span></div>
-      </div>
-
-      <div class="gallery-tile tile-wide" style="--tilt:-0.5deg" data-src="images/gallery-2.jpg">
-        <img src="images/gallery-2.jpg" alt="NineBall Clothing Tee" loading="lazy" />
-        <div class="tile-overlay"><span class="tile-label">NineBall Clothing Tee</span></div>
-      </div>
-
-      <div class="gallery-tile tile-tall" style="--tilt:1deg">
-        <div class="tile-placeholder tile-tall">
-          <span class="tile-placeholder-icon">📸</span>
-          <span>Photo Coming</span>
+      <div class="fade-up delay-1">
+        <p class="section-label">About Jenny Zhai</p>
+        <h2 class="section-title">Trained in China.<br/>Trusted in California.</h2>
+        <p class="section-sub">Shandong University Medical School. Nanjing University of Chinese Medicine. 20+ years of clinical results. When other treatments fail — her patients heal.</p>
+        <div class="cred-badges">
+          <span class="cred-badge">Shandong University, China</span>
+          <span class="cred-badge">Nanjing University of TCM</span>
+          <span class="cred-badge">Licensed · CA</span>
+          <span class="cred-badge">Insurance Accepted</span>
         </div>
-        <div class="tile-overlay"><span class="tile-label">NineBall</span></div>
-      </div>
-
-      <div class="gallery-tile tile-square" style="--tilt:-0.8deg">
-        <div class="tile-placeholder tile-square">
-          <span class="tile-placeholder-icon">📸</span>
-          <span>Photo Coming</span>
-        </div>
-        <div class="tile-overlay"><span class="tile-label">NineBall</span></div>
-      </div>
-
-      <div class="gallery-tile tile-wide" style="--tilt:0.3deg">
-        <div class="tile-placeholder tile-wide">
-          <span class="tile-placeholder-icon">📸</span>
-          <span>Photo Coming</span>
-        </div>
-        <div class="tile-overlay"><span class="tile-label">NineBall</span></div>
-      </div>
-
-      <div class="gallery-tile tile-tall" style="--tilt:-0.4deg">
-        <div class="tile-placeholder tile-tall">
-          <span class="tile-placeholder-icon">📸</span>
-          <span>Photo Coming</span>
-        </div>
-        <div class="tile-overlay"><span class="tile-label">NineBall</span></div>
-      </div>
-
-      <div class="gallery-tile tile-square" style="--tilt:0.7deg">
-        <div class="tile-placeholder tile-square">
-          <span class="tile-placeholder-icon">📸</span>
-          <span>Photo Coming</span>
-        </div>
-        <div class="tile-overlay"><span class="tile-label">NineBall</span></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── BRAND STATEMENT ── -->
-  <section id="statement">
-    <p class="statement-eyebrow">The Philosophy</p>
-    <h2 class="statement-text">One's Perspective.<br/>One's Way of Life.</h2>
-    <p class="statement-sub">NineBall Clothing — Wear your story.</p>
-  </section>
-
-  <!-- ── DROP TEASER ── -->
-  <section id="drop">
-    <div class="drop-left">
-      <p class="drop-eyebrow">Coming Soon</p>
-      <h2 class="drop-title">Drop <span>001</span><br/>Is Near.</h2>
-      <p class="drop-desc">The first official NineBall collection is on its way. Limited pieces. Real culture. Built from the Inland Empire and made for the world.</p>
-    </div>
-    <div class="drop-right">
-      <a href="tel:" class="notify-btn">
-        Get Notified <span class="notify-btn-arrow">→</span>
-      </a>
-      <div class="drop-social">
-        <a href="#" class="social-link">Instagram</a>
-        <a href="#" class="social-link">TikTok</a>
-        <a href="#" class="social-link">Twitter</a>
       </div>
     </div>
   </section>
 
-  <!-- ── FOOTER ── -->
+  <!-- CONDITIONS -->
+  <section id="conditions" class="light">
+    <div class="section-wrap">
+      <div class="header fade-up">
+        <p class="section-label">Conditions Treated</p>
+        <h2 class="section-title">We Can Help With This.</h2>
+      </div>
+      <div class="conditions-grid fade-up delay-1">
+        <div class="condition-chip"><span class="chip-dot"></span>Chronic Back Pain</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Neck & Shoulder Pain</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Sciatic Nerve Pain</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Migraines</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Anxiety & Stress</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Insomnia</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Infertility</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Menstrual Disorders</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Bell's Palsy</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Digestive Issues</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Fibromyalgia</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Arthritis</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Depression</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Carpal Tunnel</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Hot Flashes</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Ear & Sinus</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Immune Support</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Nerve Disorders</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Chemotherapy Support</div>
+        <div class="condition-chip"><span class="chip-dot"></span>Ankylosing Spondylitis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="darker">
+    <div class="section-wrap">
+      <div class="fade-up">
+        <p class="section-label">Treatments</p>
+        <h2 class="section-title">More Than Just Needles.</h2>
+      </div>
+      <div class="services-grid fade-up delay-1">
+        <div class="service-card">
+          <div class="service-icon">🪡</div>
+          <div class="service-name">Acupuncture</div>
+          <div class="service-desc">Precision needling at meridian points. Pain relief, stress reduction, fertility support.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔥</div>
+          <div class="service-name">Moxibustion</div>
+          <div class="service-desc">Advanced heat therapy. Snake, ginger, wheat grain & warm techniques.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⭕</div>
+          <div class="service-name">Cupping Therapy</div>
+          <div class="service-desc">Deep tissue decompression. Circulation, muscle recovery, back pain.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <div class="service-name">Chinese Herbal Medicine</div>
+          <div class="service-desc">Custom herbal formulas prescribed to your exact condition.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✋</div>
+          <div class="service-name">Warm Acupuncture</div>
+          <div class="service-desc">Needle + heat combined. Targets deep chronic pain and fertility.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💆</div>
+          <div class="service-name">Facial Acupuncture</div>
+          <div class="service-desc">Bell's palsy treatment & cosmetic rejuvenation protocols.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="darker">
+    <div class="section-wrap">
+      <div class="reviews-header fade-up">
+        <p class="section-label" style="text-align:center">Patient Reviews</p>
+        <h2 class="section-title" style="text-align:center">They Said It Best.</h2>
+      </div>
+
+      <div class="review-carousel fade-up delay-1" id="carousel">
+        <div class="review-slide active">
+          <div class="review-box">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"I walked out thinking what a waste of time. Two weeks later — pain free. Three years and counting."</p>
+            <div class="review-author">Verified Patient · Google</div>
+          </div>
+        </div>
+        <div class="review-slide">
+          <div class="review-box">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Fixed my wife's back in 2 sessions. She's a wonderful acupuncturist — knows exactly what needs to be done."</p>
+            <div class="review-author">Verified Patient · Google</div>
+          </div>
+        </div>
+        <div class="review-slide">
+          <div class="review-box">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Came in with Bell's palsy. Saw results within days. She is very kind and I highly recommend her."</p>
+            <div class="review-author">Verified Patient · Google</div>
+          </div>
+        </div>
+        <div class="review-slide">
+          <div class="review-box">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"I've been to 3 other acupuncturists in Moreno Valley. None compare. I am feeling so much better."</p>
+            <div class="review-author">Verified Patient · Google</div>
+          </div>
+        </div>
+        <div class="review-slide">
+          <div class="review-box">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Helped me recover from an arm injury and get back to baseball fast. Hands down the best. HIGHLY recommend!"</p>
+            <div class="review-author">Verified Patient · Google</div>
+          </div>
+        </div>
+        <div class="review-slide">
+          <div class="review-box">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Crazy knowledgeable. You walk in stressed and she makes you feel like family within minutes."</p>
+            <div class="review-author">Verified Patient · Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-dots" id="dots">
+        <div class="review-dot active" onclick="goTo(0)"></div>
+        <div class="review-dot" onclick="goTo(1)"></div>
+        <div class="review-dot" onclick="goTo(2)"></div>
+        <div class="review-dot" onclick="goTo(3)"></div>
+        <div class="review-dot" onclick="goTo(4)"></div>
+        <div class="review-dot" onclick="goTo(5)"></div>
+      </div>
+
+      <div class="reviews-aggregate fade-up delay-2">
+        <div class="agg-card"><div class="agg-num">4.9</div><div class="agg-label">Avg Rating</div></div>
+        <div class="agg-card"><div class="agg-num">117</div><div class="agg-label">Reviews</div></div>
+        <div class="agg-card"><div class="agg-num">20+</div><div class="agg-label">Yrs Practice</div></div>
+        <div class="agg-card"><div class="agg-num">#1</div><div class="agg-label">Moreno Valley</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="light">
+    <div class="section-wrap">
+      <div class="fade-up" style="text-align:center">
+        <p class="section-label" style="text-align:center">First Visit</p>
+        <h2 class="section-title" style="text-align:center">Simple as 1-2-3.</h2>
+      </div>
+      <div class="steps fade-up delay-1">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Call to Book</div>
+          <div class="step-desc">Appointment only. Call (951) 288-8879 — Mon–Fri 9AM–5:30PM, Sat 9AM–11:30AM.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Consultation</div>
+          <div class="step-desc">Jenny reviews your history and symptoms before any treatment begins.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Feel Better</div>
+          <div class="step-desc">Most patients feel relief same day. Some need only one session.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section id="specialties" class="dark">
+    <div class="section-wrap">
+      <div class="fade-up">
+        <p class="section-label">Advanced Techniques</p>
+        <h2 class="section-title">What Others Don't Offer.</h2>
+        <p class="section-sub">China-trained methods most U.S. practitioners have never studied.</p>
+      </div>
+      <div class="pills-wrap fade-up delay-1">
+        <span class="pill blue">Long Snake Moxibustion</span>
+        <span class="pill">Warm Acupuncture</span>
+        <span class="pill">Ginger Moxibustion</span>
+        <span class="pill blue">Wheat Grain Moxibustion</span>
+        <span class="pill">Fire Cupping</span>
+        <span class="pill blue">Chinese Herbal Formulas</span>
+        <span class="pill">Facial Acupuncture</span>
+        <span class="pill">Electro-Acupuncture</span>
+        <span class="pill blue">Fertility Protocols</span>
+        <span class="pill">Ankylosing Spondylitis</span>
+        <span class="pill">Ulcerative Colitis</span>
+        <span class="pill">Sputum Moxibustion</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="dark">
+    <div class="section-wrap">
+      <div class="contact-grid">
+        <div class="fade-up">
+          <p class="section-label">Book an Appointment</p>
+          <h2 class="section-title">Ready to Heal?</h2>
+          <p class="section-sub">Most patients wish they came sooner. Insurance accepted. Call now.</p>
+
+          <a href="tel:9512888879" class="phone-block">
+            <div class="phone-icon-wrap">📞</div>
+            <div>
+              <div class="phone-label">Call to Book</div>
+              <div class="phone-num">(951) 288-8879</div>
+            </div>
+          </a>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="contact-row-icon">📍</span>
+              <div>
+                <div class="contact-row-label">Address</div>
+                <div class="contact-row-val">
+                  <a href="https://maps.google.com/?q=12981+Perris+Blvd+%23214+Moreno+Valley+CA+92553" target="_blank" rel="noopener">
+                    12981 Perris Blvd, Suite 214<br/>Moreno Valley, CA 92553
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row-icon">🕐</span>
+              <div>
+                <div class="contact-row-label">Hours</div>
+                <div class="contact-row-val">
+                  <div class="hours-list">
+                    <div class="hours-row"><span class="hours-day">Mon – Fri</span><span class="hours-time">9:00 AM – 5:30 PM</span></div>
+                    <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 11:30 AM</span></div>
+                    <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-closed">Closed</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row-icon">🛡️</span>
+              <div>
+                <div class="contact-row-label">Insurance</div>
+                <div class="contact-row-val">Most major plans accepted. Call to verify.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up delay-1">
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3308.3!2d-117.214!3d33.925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dca7b7f49ced2b%3A0xe8d13206ffabccc!2sJenny%20Zhai%20Acupuncture!5e0!3m2!1sen!2sus!4v1"
+              allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Jenny Zhai Acupuncture Location">
+            </iframe>
+          </div>
+          <a href="tel:9512888879" class="contact-cta-btn">📞 Call Now — (951) 288-8879</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    <div class="footer-logo">NineBall</div>
-    <div class="footer-copy">© 2025 NineBall Clothing. All rights reserved.</div>
-    <div class="footer-tag">One's Perspective. One's Way of Life.</div>
+    <div class="footer-logo">Jenny Zhai <span>Acupuncture</span></div>
+    <div class="footer-copy">© 2025 Jenny Zhai Acupuncture · Moreno Valley, CA</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#conditions">Conditions</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
   </footer>
 
-  <!-- ── LIGHTBOX ── -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close">✕ Close</button>
-    <img src="" alt="" id="lightbox-img" />
-  </div>
-
   <script>
-    // Custom cursor
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    function animateCursor() {
-      cursor.style.left = mx + 'px';
-      cursor.style.top = my + 'px';
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
     // Nav scroll
     const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    });
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
 
     // Mobile nav
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+    document.querySelectorAll('#nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+    });
 
-    // Scroll-triggered gallery tiles
-    const tiles = document.querySelectorAll('.gallery-tile');
-    const tileObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          tileObserver.unobserve(entry.target);
-        }
-      });
+    // Fade up observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
     }, { threshold: 0.1 });
-    tiles.forEach(tile => {
-      if (!tile.classList.contains('visible')) tileObserver.observe(tile);
-    });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
 
-    // Lightbox
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.gallery-tile[data-src]').forEach(tile => {
-      tile.addEventListener('click', () => {
-        lightboxImg.src = tile.dataset.src;
-        lightbox.classList.add('open');
-      });
-    });
-    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
-    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+    // ── AURORA BACKGROUND ──
+    (function() {
+      const canvas = document.getElementById('aurora-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, t = 0;
+
+      function resize() {
+        W = canvas.width = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Aurora blobs — each has position, size, color, and drift speed
+      const blobs = [
+        { x: 0.5,  y: 0.3,  r: 0.55, color: [27,  79,  216], speed: 0.00018, ox: 0.12, oy: 0.08  },
+        { x: 0.75, y: 0.6,  r: 0.40, color: [80,  40,  180], speed: 0.00024, ox: 0.08, oy: 0.12  },
+        { x: 0.2,  y: 0.65, r: 0.38, color: [15,  100, 200], speed: 0.00020, ox: 0.10, oy: 0.06  },
+        { x: 0.5,  y: 0.8,  r: 0.30, color: [100, 20,  160], speed: 0.00015, ox: 0.06, oy: 0.10  },
+        { x: 0.85, y: 0.2,  r: 0.28, color: [200, 16,  46 ], speed: 0.00022, ox: 0.09, oy: 0.07  },
+        { x: 0.15, y: 0.2,  r: 0.25, color: [40,  120, 240], speed: 0.00019, ox: 0.07, oy: 0.09  },
+      ];
+
+      function draw() {
+        t++;
+        ctx.clearRect(0, 0, W, H);
+
+        // Dark base
+        ctx.fillStyle = '#080E1E';
+        ctx.fillRect(0, 0, W, H);
+
+        // Draw each aurora blob
+        blobs.forEach((b, i) => {
+          const phase = t * b.speed * Math.PI * 2;
+          const cx = (b.x + Math.sin(phase + i) * b.ox) * W;
+          const cy = (b.y + Math.cos(phase * 0.7 + i) * b.oy) * H;
+          const radius = b.r * Math.min(W, H);
+
+          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          const [r, g, bl] = b.color;
+          // Pulse opacity gently
+          const alpha = 0.22 + 0.06 * Math.sin(phase * 1.3 + i);
+          grad.addColorStop(0,   `rgba(${r},${g},${bl},${alpha})`);
+          grad.addColorStop(0.5, `rgba(${r},${g},${bl},${alpha * 0.4})`);
+          grad.addColorStop(1,   `rgba(${r},${g},${bl},0)`);
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(
+            cx, cy,
+            radius * (1 + 0.15 * Math.sin(phase * 0.9 + i * 1.3)),
+            radius * (0.7 + 0.15 * Math.cos(phase * 0.8 + i * 0.9)),
+            phase * 0.05,
+            0, Math.PI * 2
+          );
+          ctx.fill();
+        });
+
+        // Subtle noise grain overlay via tiny transparent dots
+        // (keep it light — just adds organic texture)
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+
+    // Review carousel
+    let current = 0;
+    const slides = document.querySelectorAll('.review-slide');
+    const dots = document.querySelectorAll('.review-dot');
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = n;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    // Auto-rotate every 4s
+    setInterval(() => goTo((current + 1) % slides.length), 4000);
   </script>
 </body>
 </html>
